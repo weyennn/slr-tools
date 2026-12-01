@@ -1,0 +1,96 @@
+# Templat Konfigurasi Umum SLR Pipeline
+# Salin berkas ini atau jalankan: /usr/local/bin/python3 slr_pipeline.py init -p <folder_proyek>
+
+project:
+  title: "Contoh: Pengaruh Teknologi Digital terhadap Kesejahteraan Pekerja"
+  short_name: "slr_demo"
+  id_prefix: "SLR"
+  owner: "research_team"
+  created_date: "2026-12-01"
+  language: "en"
+  research_questions:
+    - "RQ1: Bagaimana tren publikasi dan karakteristik studi empiris pada topik ini?"
+    - "RQ2: Apa determinan dan mekanisme utama yang ditemukan?"
+    - "RQ3: Apa kesenjangan metode dan agenda riset lanjutan?"
+
+criteria:
+  population_or_context: "Pekerja formal/organisasi (bukan mahasiswa atau pasien klinis)"
+  exposure_or_intervention: "Teknologi kerja digital / technostress / beban komunikasi digital"
+  outcomes: "Employee well-being, burnout, psychological distress, job satisfaction"
+  year_min: 2015
+  year_max: 2026
+  allowed_languages:
+    - "English"
+  allowed_document_types:
+    - "Journal Article"
+    - "Conference Paper"
+  inclusion:
+    - "Studi empiris peer-reviewed yang menguji paparan inti terhadap luaran target."
+    - "Populasi sesuai protokol dan naskah penuh dapat diverifikasi."
+  exclusion:
+    - "E1: Populasi di luar cakupan protokol."
+    - "E2: Tidak menguji variabel paparan/intervensi inti."
+    - "E3: Tidak mengukur luaran target."
+    - "E4: Bukan studi empiris (editorial, review sekunder, abstrak konferensi, buku)."
+    - "E5: Di luar rentang tahun atau bahasa."
+    - "E6: Duplikat terdeteksi pada tahap lanjut."
+    - "E7: Desain/metode tidak memenuhi syarat protokol."
+
+databases:
+  - "Scopus"
+  - "Web of Science"
+  - "SpringerLink"
+  - "Wiley"
+  - "EBSCO"
+
+ai_triage:
+  # AI triage hanya berjalan jika --run-ai diberikan dan outputnya masuk ke _private_internal/
+  enabled: false
+  base_url: "http://localhost:20128/v1"
+  model: "kr/claude-haiku-4.5"
+  # Jangan pernah menaruh API key langsung di file ini; pakai environment variable
+  api_key_env: "SLR_API_KEY"
+  concurrency: 3
+  batch_delay_seconds: 1.5
+  timeout_seconds: 60
+  max_retries: 3
+  temperature: 0.0
+
+retrieval:
+  # Isi email institusi untuk akses polite pool Unpaywall & Crossref
+  polite_email: ""
+  # Opsional: awalan proxy perpustakaan kampus untuk HTML checklist manual
+  proxy_prefix: ""
+  timeout_seconds: 30
+  min_title_overlap: 0.45
+  max_oa_downloads: 0
+
+extraction_fields:
+  - "study_design"
+  - "country_or_setting"
+  - "sample_size"
+  - "population"
+  - "exposure_or_intervention"
+  - "outcome_measure"
+  - "key_findings"
+  - "limitations"
+  - "quality_appraisal_score"
+  - "source_page_locator"
+
+public_package:
+  license: "CC BY 4.0"
+  forbidden_column_prefixes:
+    - "ai_"
+    - "draf_ai"
+    - "provisional_ai"
+    - "ai_prefill"
+    - "prompt_"
+    - "model_"
+  forbidden_text_patterns:
+    - "/Users/"
+    - "C:\\Users\\"
+    - "localhost:20128"
+    - "9router"
+    - "ai_triage"
+    - "BELUM DIPUTUSKAN"
+    - "[AUTHOR INPUT]"
